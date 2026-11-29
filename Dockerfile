@@ -2,12 +2,17 @@
 FROM node:22-alpine AS frontend-builder
 WORKDIR /app
 
+# Copy package manifests
 COPY package.json bun.lock* package-lock.json* ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 
-COPY index.html tsconfig.json vite.config.ts metadata.json ./
+# Copy frontend source and root config files (including server.ts if referenced by tsconfig)
+COPY index.html tsconfig.json vite.config.ts ./
+COPY metadata.json* server.ts* ./
 COPY public ./public
 COPY src ./src
+
+# Build the frontend bundle
 RUN npm run build
 
 # Stage 2: Python FastAPI production runtime
@@ -16,6 +21,11 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+
+# Install system build tools in case Python packages need compilation
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
