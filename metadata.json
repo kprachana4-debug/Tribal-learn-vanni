@@ -1,0 +1,6 @@
+{
+  "name": "TribalLearn Vaani",
+  "description": "Your Voice. Your Language. Your Education. A voice-first multilingual learning companion supporting Kannada, English, and tribal mother tongues including Santali, Gondi, and Bhili.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

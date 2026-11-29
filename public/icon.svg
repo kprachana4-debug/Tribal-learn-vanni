@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0f766e" />
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#14b8a6" stroke-opacity="0.35" stroke-width="8" />
+  <!-- Warm amber voice waves -->
+  <path d="M184 166C204 142 228 130 256 130C284 130 308 142 328 166" stroke="#fbbf24" stroke-width="20" stroke-linecap="round" />
+  <path d="M144 132C176 96 214 78 256 78C298 78 336 96 368 132" stroke="#f59e0b" stroke-width="20" stroke-linecap="round" />
+  <circle cx="256" cy="186" r="18" fill="#fbbf24" />
+  <!-- Open book pages -->
+  <path d="M104 236C104 222.745 114.745 212 128 212H208C234.51 212 256 233.49 256 260V396C236 382 212 376 184 376H128C114.745 376 104 365.255 104 352V236Z" fill="#ffffff" />
+  <path d="M408 236C408 222.745 397.255 212 384 212H304C277.49 212 256 233.49 256 260V396C276 382 300 376 328 376H384C397.255 376 408 365.255 408 352V236Z" fill="#f1f5f9" />
+  <!-- Book spine & page lines -->
+  <path d="M256 254V396" stroke="#0f766e" stroke-width="10" stroke-linecap="round" />
+  <path d="M144 268H212" stroke="#0f766e" stroke-width="14" stroke-linecap="round" stroke-opacity="0.7" />
+  <path d="M144 310H212" stroke="#0f766e" stroke-width="14" stroke-linecap="round" stroke-opacity="0.45" />
+  <path d="M300 268H368" stroke="#0f766e" stroke-width="14" stroke-linecap="round" stroke-opacity="0.7" />
+  <path d="M300 310H368" stroke="#0f766e" stroke-width="14" stroke-linecap="round" stroke-opacity="0.45" />
+</svg>
