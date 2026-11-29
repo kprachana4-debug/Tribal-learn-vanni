@@ -12,7 +12,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Build main Docker image
       run: docker build . --file Dockerfile --tag tribal-learn-vanni:${{ github.sha }}
