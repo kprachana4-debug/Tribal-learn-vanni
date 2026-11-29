@@ -1,0 +1,50 @@
+name: Docker Compose Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Docker Compose configuration
+        run: docker compose config
+
+      - name: Build Docker containers
+        run: docker compose build
+
+      - name: Start application
+        run: docker compose up -d
+
+      - name: Verify containers are running
+        run: |
+          docker compose ps
+          services="$(docker compose config --services)"
+          running="$(docker compose ps --services --filter status=running)"
+
+          for service in $services; do
+            if ! echo "$running" | grep -qx "$service"; then
+              echo "ERROR: $service is not running"
+              docker compose logs --no-color
+              exit 1
+            fi
+          done
+
+          echo "SUCCESS: All services are running!"
+
+      - name: Show logs if test fails
+        if: failure()
+        run: docker compose logs --no-color || true
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
